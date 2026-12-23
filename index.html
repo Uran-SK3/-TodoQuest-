@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoQuest | ToDoアプリ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- アプリのヘッダー -->
+    <header class="topbar">
+        <div class="brand-area">
+            <div>
+                <h1>📚 ToDoQuest</h1>
+                <p>毎日のToDoを冒険にしよう！</p>
+            </div>
+            <img src="images/sample.png" alt="ToDoQuestのイラスト" class="header-illustration">
+        </div>
+
+        <div class="top-actions">
+            <span id="todayDate"></span>
+
+            <button id="themeToggleBtn" class="theme-toggle" type="button"
+                    aria-label="ダークモードに切り替え" aria-pressed="false">
+                🌙 ダーク
+            </button>
+
+            <button id="resetDataBtn" class="danger-outline" type="button">
+                データ全消去
+            </button>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- メインタブ -->
+        <nav class="tab-nav" role="tablist" aria-label="メインメニュー">
+            <button class="tab-btn active" type="button" role="tab"
+                    id="tab-home" aria-controls="panel-home"
+                    aria-selected="true" data-tab-target="home">
+                🏠 <span>ホーム</span>
+            </button>
+
+            <button class="tab-btn" type="button" role="tab"
+                    id="tab-study" aria-controls="panel-study"
+                    aria-selected="false" data-tab-target="study">
+                ⏱️ <span>勉強</span>
+            </button>
+
+            <button class="tab-btn" type="button" role="tab"
+                    id="tab-tasks" aria-controls="panel-tasks"
+                    aria-selected="false" data-tab-target="tasks">
+                📋 <span>ToDo</span>
+            </button>
+
+            <button class="tab-btn" type="button" role="tab"
+                    id="tab-achievements" aria-controls="panel-achievements"
+                    aria-selected="false" data-tab-target="achievements">
+                🏆 <span>実績</span>
+            </button>
+
+            <button class="tab-btn" type="button" role="tab"
+                    id="tab-records" aria-controls="panel-records"
+                    aria-selected="false" data-tab-target="records">
+                📊 <span>記録</span>
+            </button>
+        </nav>
+
+        <!-- ホーム画面 -->
+        <div class="tab-panel active" id="panel-home"
+             role="tabpanel" aria-labelledby="tab-home"
+             data-tab-panel="home">
+
+            <!-- 基本ステータス -->
+            <section class="stats-grid">
+                <article class="panel stat-card">
+                    <span class="stat-icon">⏱️</span>
+                    <p>累計勉強時間</p>
+                    <strong id="totalTime">0分</strong>
+                </article>
+
+                <article class="panel stat-card">
+                    <span class="stat-icon">🪙</span>
+                    <p>所持コイン</p>
+                    <strong id="points">0 pt</strong>
+                </article>
+
+                <article class="panel stat-card">
+                    <span class="stat-icon">🔥</span>
+                    <p>連続勉強日数</p>
+                    <strong id="studyDays">0日</strong>
+                </article>
+
+                <article class="panel stat-card">
+                    <span class="stat-icon">📝</span>
+                    <p>勉強記録</p>
+                    <strong id="recordCount">0件</strong>
+                </article>
+            </section>
+
+            <!-- レベル表示 -->
+            <section class="panel level-panel">
+                <div class="level-heading">
+                    <div>
+                        <span class="eyebrow">YOUR STATUS</span>
+                        <h2 id="level">Lv.1 ビギナー</h2>
+                    </div>
+                    <strong id="levelText">0 / 100 XP</strong>
+                </div>
+
+                <div class="progress-track">
+                    <div id="levelBar" class="progress-fill purple"></div>
+                </div>
+            </section>
+
+            <!-- 今日の目標 -->
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">DAILY CHALLENGE</span>
+                        <h2>🎯 今日の目標</h2>
+                    </div>
+                    <span id="todayRate" class="rate-label">0%</span>
+                </div>
+
+                <div class="goal-edit">
+                    <label for="dailyGoal">目標時間（分）</label>
+                    <input type="number" id="dailyGoal"
+                           min="1" max="1440" value="60">
+                    <button id="saveGoalBtn" class="secondary-btn">
+                        目標を保存
+                    </button>
+                </div>
+
+                <div class="progress-track large">
+                    <div id="todayBar" class="progress-fill green"></div>
+                </div>
+
+                <p id="todayProgress" class="muted">0 / 60分</p>
+            </section>
+        </div>
+
+        <!-- 勉強画面 -->
+        <div class="tab-panel" id="panel-study"
+             role="tabpanel" aria-labelledby="tab-study"
+             data-tab-panel="study">
+
+            <section class="panel">
+                <span class="eyebrow">FOCUS TIME</span>
+                <h2>⏳ 勉強タイマー</h2>
+
+                <input id="timerSubject" class="wide-input"
+                       type="text" placeholder="教科・勉強内容（例：数学）">
+
+                <div id="timerDisplay" class="timer-display">00:00:00</div>
+
+                <!-- 今日の24時間上限の残り -->
+                <div class="daily-limit">
+                    <strong>今日の記録可能時間</strong>
+                    <span id="dailyRemaining">残り 24時間</span>
+                </div>
+
+                <div class="button-row center">
+                    <button id="startBtn" class="primary-btn">
+                        ▶ スタート
+                    </button>
+
+                    <button id="pauseBtn" class="secondary-btn" disabled>
+                        ⏸ 一時停止
+                    </button>
+
+                    <button id="finishBtn" class="finish-btn" disabled>
+                        ■ 終了して記録
+                    </button>
+                </div>
+
+                <p id="timerStatus" class="muted center-text">
+                    勉強を始めよう！
+                </p>
+            </section>
+        </div>
+
+        <!-- タスク画面 -->
+        <div class="tab-panel" id="panel-tasks"
+             role="tabpanel" aria-labelledby="tab-tasks"
+             data-tab-panel="tasks">
+
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">TO DO QUEST</span>
+                        <h2>📋 Todoリスト</h2>
+                    </div>
+                    <span id="todoCount" class="muted">0件</span>
+                </div>
+
+                <div class="todo-form">
+                    <input id="todoInput" type="text"
+                           placeholder="やることを入力">
+
+                    <input id="todoDate" type="date" aria-label="期限">
+
+                    <select id="todoPriority" aria-label="優先度">
+                        <option value="low">低</option>
+                        <option value="normal" selected>普通</option>
+                        <option value="high">高</option>
+                    </select>
+
+                    <button id="addTodoBtn" class="primary-btn">
+                        追加
+                    </button>
+                </div>
+
+                <div class="todo-progress">
+                    <div class="progress-track">
+                        <div id="todoProgressBar" class="progress-fill green"></div>
+                    </div>
+                    <p id="todoProgressText" class="muted">0 / 0 完了</p>
+                </div>
+
+                <ul id="todoList" class="todo-list"></ul>
+            </section>
+
+            <!-- カレンダー -->
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">CALENDAR</span>
+                        <h2>🗓️ カレンダー</h2>
+                    </div>
+
+                    <div class="calendar-controls">
+                        <button id="calendarPrev" class="icon-btn"
+                                aria-label="前の月">‹</button>
+                        <strong id="calendarTitle"></strong>
+                        <button id="calendarNext" class="icon-btn"
+                                aria-label="次の月">›</button>
+                    </div>
+                </div>
+
+                <div class="calendar-weekdays">
+                    <span>日</span><span>月</span><span>火</span><span>水</span>
+                    <span>木</span><span>金</span><span>土</span>
+                </div>
+
+                <div id="calendarGrid" class="calendar-grid"></div>
+
+                <div id="calendarDetail" class="calendar-detail muted">
+                    日付を選ぶと記録を確認できます。
+                </div>
+            </section>
+        </div>
+
+        <!-- 実績・報酬画面 -->
+        <div class="tab-panel" id="panel-achievements"
+             role="tabpanel" aria-labelledby="tab-achievements"
+             data-tab-panel="achievements">
+
+            <!-- 報酬ショップ -->
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">REWARD SHOP</span>
+                        <h2>🎁 報酬ショップ</h2>
+                    </div>
+                    <strong id="shopPoints">0 pt</strong>
+                </div>
+
+                <div class="reward-form">
+                    <input id="rewardName" type="text"
+                           placeholder="報酬名（例：ゲーム30分）">
+
+                    <input id="rewardCost" type="number"
+                           min="1" placeholder="必要コイン">
+
+                    <button id="addRewardBtn" class="primary-btn">
+                        報酬を追加
+                    </button>
+                </div>
+
+                <div id="rewardList" class="reward-list"></div>
+            </section>
+
+            <!-- 勉強履歴 -->
+            <section class="panel">
+                <span class="eyebrow">HISTORY</span>
+                <h2>📖 勉強履歴</h2>
+                <div id="historyList" class="history-list"></div>
+            </section>
+        </div>
+
+        <!-- 記録画面 -->
+        <div class="tab-panel" id="panel-records"
+             role="tabpanel" aria-labelledby="tab-records"
+             data-tab-panel="records">
+
+            <!-- 週間グラフ -->
+            <section class="panel">
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">WEEKLY REPORT</span>
+                        <h2>📊 週間勉強グラフ</h2>
+                    </div>
+                    <strong id="weeklyTotal">合計 0分</strong>
+                </div>
+
+                <div id="weeklyChart" class="weekly-chart"></div>
+            </section>
+
+            <!-- 実績一覧 -->
+            <section class="panel">
+                <span class="eyebrow">ACHIEVEMENTS</span>
+                <h2>🏆 実績</h2>
+                <div id="badgeList" class="badge-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <p>ToDoQuest · 一歩ずつ、目標へ。</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

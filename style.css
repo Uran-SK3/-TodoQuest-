@@ -1,0 +1,1122 @@
+/* ========================================
+   基本設定・カラーパレット
+======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap');
+
+:root {
+  color-scheme: light;
+
+  --bg: #f4f5fb;
+  --panel: #ffffff;
+  --text: #25263a;
+  --muted: #85879a;
+  --primary: #7065df;
+  --primary-dark: #5549c5;
+  --green: #36b889;
+  --border: #e9eaf2;
+  --shadow: 0 8px 28px rgba(39, 39, 80, .055);
+
+  --surface-soft: #fafaff;
+  --track: #eeedf6;
+  --secondary-bg: #efedff;
+  --secondary-text: #5d55b9;
+  --small-bg: #eeedff;
+  --small-text: #5c55b8;
+  --danger-bg: #fff0f1;
+  --danger-text: #d94c5a;
+}
+
+/* ダークモード用カラー */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #11131c;
+  --panel: #1b1e2b;
+  --text: #edf0fb;
+  --muted: #a0a7bd;
+  --primary: #9588ff;
+  --primary-dark: #7d70ed;
+  --green: #4bc99b;
+  --border: #303548;
+  --shadow: 0 8px 28px rgba(0, 0, 0, .24);
+
+  --surface-soft: #232738;
+  --track: #30364a;
+  --secondary-bg: #302d50;
+  --secondary-text: #d0caff;
+  --small-bg: #302d50;
+  --small-text: #d0caff;
+  --danger-bg: #482b35;
+  --danger-text: #ff9ba5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Noto Sans JP", sans-serif;
+  transition: background-color .2s ease, color .2s ease;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: 0;
+  transition: .2s ease;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+button:not(:disabled):hover {
+  transform: translateY(-1px);
+  filter: brightness(.97);
+}
+
+input,
+select {
+  min-width: 0;
+  padding: 11px 12px;
+  color: var(--text);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+input:focus,
+select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(112, 101, 223, .1);
+}
+
+/* ========================================
+   ヘッダー
+======================================== */
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px max(5%, calc((100% - 1100px) / 2));
+  color: white;
+  background: linear-gradient(120deg, #665bd5, #8c75e8);
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 25px;
+}
+
+.topbar p {
+  margin: 3px 0 0;
+  opacity: .85;
+  font-size: 13px;
+}
+
+.header-illustration {
+  display: block;
+  width: 120px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 1;
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 13px;
+}
+
+.theme-toggle {
+  padding: 9px 13px;
+  color: #fff;
+  background: rgba(255,255,255,.16);
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.theme-toggle:hover {
+  background: rgba(255,255,255,.25);
+}
+
+.danger-outline {
+  padding: 11px 16px;
+  color: white;
+  background: rgba(255,255,255,.13);
+  border: 1px solid rgba(255,255,255,.5);
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* ========================================
+   ページ全体・パネル
+======================================== */
+
+.container {
+  width: min(100% - 32px, 1000px);
+  margin: 28px auto 60px;
+}
+
+.panel {
+  margin-bottom: 18px;
+  padding: 24px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.panel h2 {
+  margin: 5px 0 18px;
+  font-size: 20px;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.4px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.center-text {
+  text-align: center;
+}
+
+/* ========================================
+   タブナビゲーション
+======================================== */
+
+.tab-nav {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+  padding: 8px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+}
+
+.tab-btn {
+  min-width: 0;
+  padding: 12px 8px;
+  color: var(--muted);
+  background: transparent;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.tab-btn.active {
+  color: #fff;
+  background: var(--primary);
+  box-shadow: 0 4px 12px rgba(112, 101, 223, .2);
+}
+
+.tab-btn:focus-visible {
+  outline: 3px solid rgba(112, 101, 223, .3);
+  outline-offset: 2px;
+}
+
+:root[data-theme="dark"] .tab-btn.active {
+  color: #171526;
+}
+
+.tab-panel {
+  display: none;
+}
+
+.tab-panel.active {
+  display: block;
+  animation: tabFadeIn .18s ease;
+}
+
+@keyframes tabFadeIn {
+  from {
+    opacity: .65;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================
+   ステータスカード
+======================================== */
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  margin: 0;
+  padding: 18px;
+}
+
+.stat-card p {
+  margin: 8px 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stat-card strong {
+  font-size: 23px;
+}
+
+.stat-icon {
+  font-size: 22px;
+}
+
+/* ========================================
+   レベル・進捗バー
+======================================== */
+
+.level-panel {
+  padding: 20px 24px;
+}
+
+.level-heading,
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.level-heading h2 {
+  margin: 4px 0 12px;
+}
+
+.level-heading > strong,
+.section-heading > strong {
+  font-size: 13px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  overflow: hidden;
+  background: var(--track);
+  border-radius: 99px;
+}
+
+.progress-track.large {
+  height: 15px;
+}
+
+.progress-fill {
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  transition: width .35s ease;
+}
+
+.purple {
+  background: linear-gradient(90deg, #7669e5, #a18af2);
+}
+
+.green {
+  background: linear-gradient(90deg, #37b98a, #70d5aa);
+}
+
+/* ========================================
+   今日の目標
+======================================== */
+
+.goal-edit {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.goal-edit label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.goal-edit input {
+  width: 110px;
+}
+
+.rate-label {
+  color: var(--green);
+  font-size: 22px;
+  font-weight: 900;
+}
+
+/* ========================================
+   ボタン
+======================================== */
+
+.primary-btn,
+.secondary-btn,
+.finish-btn {
+  padding: 11px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.primary-btn {
+  color: white;
+  background: var(--primary);
+}
+
+.primary-btn:hover {
+  background: var(--primary-dark);
+}
+
+.secondary-btn {
+  color: var(--secondary-text);
+  background: var(--secondary-bg);
+}
+
+.finish-btn {
+  color: #fff;
+  background: #4baf8b;
+}
+
+.button-row {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+
+.center {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ========================================
+   勉強タイマー
+======================================== */
+
+.wide-input {
+  width: 100%;
+}
+
+.timer-display {
+  margin: 18px 0;
+  text-align: center;
+  font-size: clamp(42px, 9vw, 66px);
+  font-weight: 900;
+  letter-spacing: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.daily-limit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 0;
+  padding: 13px 15px;
+  color: var(--muted);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  font-size: 12px;
+}
+
+.daily-limit span {
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 900;
+}
+
+/* ========================================
+   Todoリスト
+======================================== */
+
+.todo-form {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+
+.todo-form input:first-child {
+  flex: 1;
+}
+
+.todo-form input[type="date"] {
+  width: 145px;
+}
+
+.todo-form select {
+  width: 90px;
+}
+
+.todo-progress {
+  margin-top: 18px;
+}
+
+.todo-progress p {
+  margin-bottom: 0;
+}
+
+.todo-list,
+.history-list,
+.reward-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 0;
+  margin: 16px 0 0;
+  list-style: none;
+}
+
+.todo-item,
+.history-item,
+.reward-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.todo-main,
+.history-main,
+.reward-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.todo-title {
+  flex: 1;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.todo-item.completed .todo-title {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.todo-meta,
+.history-meta {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.todo-actions,
+.history-actions,
+.reward-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.todo-checkbox {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  accent-color: #7065df;
+  cursor: pointer;
+}
+
+.small-btn {
+  padding: 7px 10px;
+  color: var(--small-text);
+  background: var(--small-bg);
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.delete-btn {
+  color: var(--danger-text);
+  background: var(--danger-bg);
+}
+
+/* Todoの優先度 */
+.priority {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+}
+
+.priority.high {
+  color: #c74753;
+  background: #ffe8ea;
+}
+
+.priority.normal {
+  color: #9b751d;
+  background: #fff4d7;
+}
+
+.priority.low {
+  color: #3b8d70;
+  background: #e5f8ef;
+}
+
+:root[data-theme="dark"] .priority.high {
+  color: #ffadb5;
+  background: #512d3a;
+}
+
+:root[data-theme="dark"] .priority.normal {
+  color: #f2d18a;
+  background: #4a402b;
+}
+
+:root[data-theme="dark"] .priority.low {
+  color: #8de0bd;
+  background: #24483e;
+}
+
+/* 期限ステータスバッジ（期限切れ・今日・間近） */
+.due-badge {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.due-badge.overdue {
+  color: #c74753;
+  background: #ffe8ea;
+}
+
+.due-badge.today {
+  color: #a15c07;
+  background: #fff1db;
+}
+
+.due-badge.soon {
+  color: #8f6b00;
+  background: #fff8d6;
+}
+
+:root[data-theme="dark"] .due-badge.overdue {
+  color: #ffadb5;
+  background: #512d3a;
+}
+
+:root[data-theme="dark"] .due-badge.today {
+  color: #ffd199;
+  background: #4f3821;
+}
+
+:root[data-theme="dark"] .due-badge.soon {
+  color: #f2dc8a;
+  background: #4a402b;
+}
+
+/* ========================================
+   週間グラフ
+======================================== */
+
+.weekly-chart {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 12px;
+  min-height: 170px;
+  padding-top: 20px;
+}
+
+.chart-column {
+  display: flex;
+  height: 150px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: end;
+  gap: 7px;
+}
+
+.chart-value {
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.chart-bar-wrap {
+  display: flex;
+  width: 100%;
+  height: 105px;
+  align-items: end;
+  justify-content: center;
+}
+
+.chart-bar {
+  width: min(34px, 75%);
+  min-height: 3px;
+  background: linear-gradient(180deg, #a18af2, #7065df);
+  border-radius: 7px 7px 2px 2px;
+}
+
+.chart-day {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+/* ========================================
+   カレンダー
+======================================== */
+
+.calendar-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.icon-btn {
+  width: 30px;
+  height: 30px;
+  color: var(--secondary-text);
+  background: var(--secondary-bg);
+  border-radius: 8px;
+  font-size: 21px;
+}
+
+.calendar-weekdays,
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+
+.calendar-weekdays {
+  margin: 18px 0 8px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.calendar-day {
+  position: relative;
+  min-height: 62px;
+  padding: 7px 3px;
+  color: var(--text);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+.calendar-day:disabled {
+  background: transparent;
+  border-color: transparent;
+}
+
+.calendar-day.today {
+  border: 2px solid var(--primary);
+}
+
+.calendar-day.selected {
+  color: #fff;
+  background: var(--primary-dark);
+}
+
+/* 勉強記録がある日の緑の印（右下） */
+.calendar-day.has-study::after {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  width: 6px;
+  height: 6px;
+  content: "";
+  background: var(--green);
+  border-radius: 50%;
+}
+
+.calendar-day.selected.has-study::after {
+  background: #8de0bd;
+}
+
+/* カレンダー内のTodo印を並べるコンテナ（左下） */
+.calendar-todo-dots {
+  position: absolute;
+  left: 5px;
+  bottom: 5px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: calc(100% - 18px);
+}
+
+/* 個別の丸印 */
+.calendar-todo-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--primary); /* 通常・完了済み：紫 */
+  flex-shrink: 0;
+}
+
+.calendar-todo-dot.overdue {
+  background: #e05260; /* 期限切れ：赤 */
+}
+
+.calendar-todo-dot.soon {
+  background: #e6a23c; /* 今日・3日以内：オレンジ */
+}
+
+/* 4件以上あるときの「+1」など */
+.calendar-todo-more {
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 700;
+  color: var(--muted);
+  margin-left: 1px;
+}
+
+/* 選択中マスでの視認性調整 */
+.calendar-day.selected .calendar-todo-dot {
+  background: #e1dcff;
+}
+
+.calendar-day.selected .calendar-todo-dot.overdue {
+  background: #ffb3ba;
+}
+
+.calendar-day.selected .calendar-todo-dot.soon {
+  background: #ffe0a3;
+}
+
+.calendar-day.selected .calendar-todo-more {
+  color: #fff;
+}
+
+.calendar-detail {
+  margin-top: 14px;
+  padding: 12px;
+  background: var(--surface-soft);
+  border-radius: 10px;
+  line-height: 1.7;
+}
+
+.calendar-detail-section + .calendar-detail-section {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.calendar-detail-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.calendar-todo-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--text);
+}
+
+.calendar-todo-item.completed span {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  row-gap: 6px;
+  margin-top: 12px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.legend-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 4px;
+  border-radius: 50%;
+  vertical-align: middle;
+}
+
+.legend-dot.study {
+  background: var(--green);
+}
+
+.legend-dot.todo {
+  background: var(--primary);
+}
+
+.legend-dot.soon {
+  background: #e6a23c;
+}
+
+.legend-dot.overdue {
+  background: #e05260;
+}
+
+/* ========================================
+   実績
+======================================== */
+
+.badge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+.badge-card {
+  padding: 14px 10px;
+  text-align: center;
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+}
+
+.badge-card.locked {
+  opacity: .45;
+  filter: grayscale(1);
+}
+
+.badge-icon {
+  font-size: 28px;
+}
+
+.badge-card strong {
+  display: block;
+  margin: 6px 0 3px;
+  font-size: 12px;
+}
+
+.badge-card p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+/* ========================================
+   報酬ショップ
+======================================== */
+
+.reward-form {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+}
+
+.reward-form input:first-child {
+  flex: 1;
+}
+
+.reward-form input[type="number"] {
+  width: 120px;
+}
+
+.reward-cost {
+  color: #d6a94f;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+/* ========================================
+   空のリスト・フッター
+======================================== */
+
+.empty-state {
+  padding: 18px;
+  color: var(--muted);
+  text-align: center;
+  background: var(--surface-soft);
+  border-radius: 10px;
+  font-size: 12px;
+}
+
+footer {
+  padding: 20px;
+  color: var(--muted);
+  text-align: center;
+  font-size: 11px;
+}
+
+/* ========================================
+   スマートフォン向け調整
+======================================== */
+
+@media (max-width: 700px) {
+  .topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .top-actions {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .panel {
+    padding: 18px;
+  }
+
+  .todo-form,
+  .reward-form {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .todo-form input:first-child,
+  .reward-form input:first-child {
+    flex-basis: 100%;
+  }
+
+  .todo-form input[type="date"],
+  .todo-form select,
+  .reward-form input[type="number"] {
+    flex: 1;
+    width: auto;
+  }
+
+  .todo-form button,
+  .reward-form button {
+    flex: 1;
+  }
+
+  .badge-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .todo-item,
+  .history-item,
+  .reward-item {
+    align-items: flex-start;
+  }
+
+  .todo-actions,
+  .history-actions,
+  .reward-actions {
+    flex-direction: column;
+  }
+
+  .calendar-day {
+    min-height: 48px;
+  }
+
+  .tab-nav {
+    gap: 4px;
+    padding: 5px;
+  }
+
+  .tab-btn {
+    padding: 10px 2px;
+    font-size: 12px;
+  }
+
+  .tab-btn span {
+    display: block;
+    margin-top: 3px;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .brand-area {
+    gap: 10px;
+  }
+
+  .header-illustration {
+    width: 85px;
+  }
+}
+
+@media (max-width: 420px) {
+  .goal-edit {
+    align-items: stretch;
+    flex-wrap: wrap;
+  }
+
+  .goal-edit input {
+    flex: 1;
+  }
+
+  .weekly-chart {
+    gap: 5px;
+  }
+
+  .chart-value {
+    font-size: 9px;
+  }
+
+  .top-actions {
+    align-items: flex-start;
+  }
+
+  #todayDate {
+    flex-basis: 100%;
+  }
+
+  .theme-toggle,
+  .danger-outline {
+    flex: 1;
+  }
+
+  .daily-limit {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
